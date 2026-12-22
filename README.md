@@ -43,7 +43,7 @@ public/
 
 **Add or edit a product.** Add an entry to `products` in `src/data/products.ts` with `slug`, `name`, `category`, `description`, `origin` and `packSize`, and save its photo as `public/products/<slug>.jpg` (4:3, about 800x600), then set `image: "/products/<slug>.jpg"`. Categories are in the same file. Search, filters, product pages and autocomplete all pick it up automatically. A product without `image` shows the logo mark instead.
 
-**Company details.** Edit `src/data/company.ts`: phone (also the WhatsApp number), address, `foundedYear` (the "past N years" wording is worked out from it when the site is built), and the About page copy. The contact email is still a placeholder (`info@example.com`).
+**Company details.** Edit `src/data/company.ts`: `company` (name, address, `foundedYear` from which the "past N years" wording is worked out when the site is built, the main phone which is also the WhatsApp number, and the sales email), plus `salesPhones`, `purchasingPhone` (shown inside Sales) and `companyPhones` for the two sections of the Contact page, and the About page copy. Local Saudi numbers written as `05x...` are dialled as `+966 5x...` automatically.
 
 **WhatsApp enquiries.** The product page's button opens `wa.me/<phone>` with the product name, category, pack size and origin prefilled. The message has no link back to the product yet; add one once the site's domain is known.
 

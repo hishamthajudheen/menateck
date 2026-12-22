@@ -27,7 +27,7 @@ Buyers evaluate the site on desktop and on phones, often in a working context. T
 - The home page's "Who we serve" strip is a draggable marquee that collapses to a plain list when paused, and is a plain list when the visitor prefers reduced motion.
 - Next.js 16 with Cache Components is on. Anything that reads `params` or `searchParams` must sit inside `<Suspense>`. The dev server only serves other devices (such as a phone) because `allowedDevOrigins` in `next.config.ts` lists the local address ranges.
 - Opening hours are deliberately not shown anywhere.
-- Pricing is not shown; the call to action is an enquiry. Enquiries go to +966 53 479 6120 (confirmed), by phone or WhatsApp. The product page's enquire button opens a WhatsApp chat to that number with the product name, category, pack size and origin prefilled.
+- Pricing is not shown; the call to action is an enquiry. Sales enquiries go to +966 53 479 6120 (also the WhatsApp number) and +966 57 012 5172, or salesfs@menateck.com. The Sales section also lists a Purchasing line, 057 246 2376. The Contact page has two sections: Company details (name, founding year, address, and the company numbers 005 663 7829 and 055 836 4072 as given, the first of which does not look like a valid Saudi mobile and is unconfirmed) and Sales department. The product page's enquire button opens a WhatsApp chat to that number with the product name, category, pack size and origin prefilled.
 - Language is English only for now. Whether to add Arabic and right-to-left layout is undecided; layout uses logical CSS properties where practical.
 - The brand name is spelled **Menateck**. This replaces the "MENATAK" spelling in the logo file.
 
@@ -40,8 +40,8 @@ Buyers evaluate the site on desktop and on phones, often in a working context. T
 ## Evidence on Hand
 - Logo file: `Menatek_Logo copy.pdf` (old spelling). Extracted mark: `public/brand/logo-mark.svg` and `public/brand/logo-mark-dark.svg`.
 - Competitor references reviewed: bashayiraljod.com and jawharalrabea.com, used for page structure only.
-- Real and confirmed: phone and WhatsApp number, address and map pin, founding year (2020).
-- Not yet available, and not to be fabricated: the email address (placeholder `info@example.com` in `src/data/company.ts`), the real product list and descriptions (the 9 products are samples), real product photos (stand-ins in `public/products/`), client names, certifications, testimonials, and a corrected logo.
+- Real and confirmed: sales phone numbers, purchasing number, WhatsApp number, sales email, address and map pin, founding year (2020). Company number 005 663 7829 is as supplied but unverified.
+- Not yet available, and not to be fabricated: the real product list and descriptions (the 9 products are samples), real product photos (stand-ins in `public/products/`), client names, certifications, testimonials, and a corrected logo.
 
 ## Product Principles
 - Help a buyer find a product fast: search and categories lead, decoration does not.

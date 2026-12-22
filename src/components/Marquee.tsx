@@ -26,8 +26,12 @@ export default function Marquee({ heading, items }: { heading: React.ReactNode; 
     const host = area.current!;
     const st = s.current;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const group = () => groups.current[0]!;
-    let width = group().offsetWidth;
+    // Hold the element itself: React clears groups.current before this effect's cleanup runs, and a ResizeObserver
+    // can still deliver one last "removed" event in between, which used to read null.offsetWidth.
+    const first = groups.current[0];
+    if (!first) return;
+    const measure = () => (first.isConnected ? first.offsetWidth : 0);
+    let width = measure() || 1;
     let prev = 0;
 
     const frame = (now: number) => {
@@ -51,7 +55,7 @@ export default function Marquee({ heading, items }: { heading: React.ReactNode; 
     };
     const start = () => {
       if (st.raf || !st.visible || st.list) return;
-      width = group().offsetWidth; // re-measure: the group is a different width while collapsed
+      width = measure() || width; // re-measure: the group is a different width while collapsed
       prev = performance.now();
       st.raf = requestAnimationFrame(frame);
     };
@@ -64,9 +68,10 @@ export default function Marquee({ heading, items }: { heading: React.ReactNode; 
     });
     io.observe(host);
     const ro = new ResizeObserver(() => {
-      if (!st.list) width = group().offsetWidth;
+      const w = measure();
+      if (!st.list && w) width = w; // 0 means the strip was removed; keep the last good width
     });
-    ro.observe(group());
+    ro.observe(first);
     reduce.addEventListener("change", start);
 
     // Trackpad / shift-wheel sideways scrolling moves the strip; plain vertical wheel still scrolls the page.
@@ -96,7 +101,7 @@ export default function Marquee({ heading, items }: { heading: React.ReactNode; 
     const el = track.current!;
     const host = area.current!;
     const next = !st.list;
-    const copies = groups.current.map((g) => [...g!.children] as HTMLElement[]);
+    const copies = groups.current.filter((g): g is HTMLUListElement => !!g).map((g) => [...g.children] as HTMLElement[]);
     const rects = () => copies.map((c) => c.map((li) => li.getBoundingClientRect()));
     const before = rects();
     const h0 = host.offsetHeight;
