@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Menateck Trading Company website
 
-## Getting Started
+Marketing and catalogue site for Menateck Trading Company, a foodstuff trading and distribution company in Riyadh. Buyers browse the range, then enquire by WhatsApp or phone.
 
-First, run the development server:
+Built with Next.js 16 (App Router), TypeScript and Tailwind CSS v4. There is no backend, database, login, cart or payment: all content is static data in the repository.
+
+Product and design context: [PRODUCT.md](PRODUCT.md) (who it is for and what is confirmed) and [DESIGN.md](DESIGN.md) (colours, type, components, motion).
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run start    # serve the production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Next.js 16 differs from older versions. When in doubt, read the docs bundled in `node_modules/next/dist/docs/` (see [AGENTS.md](AGENTS.md)).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Opening the dev site on a phone
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run `npm run dev`, then open the **Network** address it prints (for example `http://192.168.1.14:3000`) on a phone on the same Wi-Fi. `allowedDevOrigins` in `next.config.ts` already allows the usual home and office address ranges (`192.168.*.*`, `10.*.*.*`, `172.*.*.*`). Without it the page loads but never becomes interactive, so search, the menu and the animations do nothing. If your network uses another range, add it there and restart the dev server.
 
-## Learn More
+## Where things live
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/                  routes: / , /catalogue , /catalogue/[slug] , /about , /contact , 404
+    globals.css         colour tokens and all animation keyframes
+    icon.svg, favicon.ico, apple-icon.png    favicon, from the logo mark
+  components/           shared pieces: Header, Nav, Footer, PageHeader, ProductCard,
+                        ProductImage, SearchBar, Marquee, skeletons
+  data/
+    company.ts          name, phone, address, map pin, founding year, nav links, About copy
+    products.ts         categories, the product list, and the search function
+public/
+  brand/                spoon-and-sun logo mark (light and dark versions)
+  products/             product photos, named <slug>.jpg (see CREDITS.md there)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Common changes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Add or edit a product.** Add an entry to `products` in `src/data/products.ts` with `slug`, `name`, `category`, `description`, `origin` and `packSize`, and save its photo as `public/products/<slug>.jpg` (4:3, about 800x600), then set `image: "/products/<slug>.jpg"`. Categories are in the same file. Search, filters, product pages and autocomplete all pick it up automatically. A product without `image` shows the logo mark instead.
 
-## Deploy on Vercel
+**Company details.** Edit `src/data/company.ts`: phone (also the WhatsApp number), address, `foundedYear` (the "past N years" wording is worked out from it when the site is built), and the About page copy. The contact email is still a placeholder (`info@example.com`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**WhatsApp enquiries.** The product page's button opens `wa.me/<phone>` with the product name, category, pack size and origin prefilled. The message has no link back to the product yet; add one once the site's domain is known.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Sample content to replace.** The 9 products, their descriptions, origins and pack sizes, the product photos (free CC0 stand-ins, several only the nearest match), the email address, and the draft "How it works" steps on the About page.
+
+## Notes for developers
+
+- The project uses Cache Components. Anything reading `params` or `searchParams` must sit inside `<Suspense>` (see `src/app/catalogue/`).
+- Search runs in memory on the server and the suggestion list is sent once with the page. This is comfortable up to a few thousand products; it matches substrings with no typo tolerance. For fuzzy matching, add Fuse.js behind `searchProducts()`.
+- Every animation has a `prefers-reduced-motion` path, and content is visible without JavaScript or scroll-driven animation support.
+- `/catalogue/<unknown slug>` shows the not-found page but returns HTTP 200 rather than 404. Next.js does not allow `dynamicParams = false` together with Cache Components, so this is a known limit.
+- The logo file in the project root (`Menatek_Logo copy.pdf`) has the old "MENATAK" spelling. The site uses only its spoon-and-sun mark, and sets the name in live text.
