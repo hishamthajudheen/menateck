@@ -66,21 +66,23 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="bg-cream">
-        <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className={h2}>Featured products</h2>
-            <Link href="/catalogue" className="shrink-0 py-2 font-bold underline decoration-sun decoration-[3px] underline-offset-[6px]">
-              View all
-            </Link>
+      {products.length > 0 && (
+        <section className="bg-cream">
+          <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+            <div className="flex items-end justify-between gap-4">
+              <h2 className={h2}>Featured products</h2>
+              <Link href="/catalogue" className="shrink-0 py-2 font-bold underline decoration-sun decoration-[3px] underline-offset-[6px]">
+                View all
+              </Link>
+            </div>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {products.slice(0, 4).map((p, i) => (
+                <ProductCard key={p.slug} product={p} index={i} />
+              ))}
+            </div>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {products.slice(0, 4).map((p, i) => (
-              <ProductCard key={p.slug} product={p} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="bg-sun">
         <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
