@@ -31,7 +31,7 @@ export default function CataloguePage({ searchParams }: Props) {
         intro="Browse our range of foodstuff. Contact us for pricing and volumes."
       />
       <p className="mx-auto max-w-6xl px-5 pt-4 text-sm text-muted">
-        All product images are for representation purposes only.
+        Disclaimer: All product images are for representation purposes only.
       </p>
       <div className="mx-auto min-h-[60vh] max-w-6xl px-5 py-10 md:py-14">
         <Suspense
