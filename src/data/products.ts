@@ -6,26 +6,106 @@ export type Product = {
   name: string;
   category: Category["slug"];
   description: string;
-  origin: string;
-  packSize: string;
   image?: string; // /public path; the brand placeholder shows when missing
 };
 
 export const categories: Category[] = [
-  { slug: "dairy", name: "Dairy" },
   { slug: "beverages", name: "Beverages" },
-  { slug: "poultry", name: "Poultry" },
-  { slug: "dressing-seasoning", name: "Dressing and Seasoning" },
-  { slug: "spread-toppings", name: "Spread and Toppings" },
-  { slug: "oils-fat", name: "Oils and Fat" },
-  { slug: "nuts-seeds", name: "Nuts and Seeds" },
-  { slug: "spices", name: "Spices" },
-  { slug: "cookies-chocolate", name: "Cookies and Chocolate" },
-  { slug: "frozen-vegetables-fruits", name: "Frozen Vegetables and Fruits" },
   { slug: "coating-ingredients", name: "Coating Ingredients" },
+  { slug: "cookies-chocolate", name: "Cookies and Chocolate" },
+  { slug: "dairy", name: "Dairy" },
+  { slug: "dressing-seasoning", name: "Dressing and Seasoning" },
+  { slug: "frozen-vegetables-fruits", name: "Frozen Vegetables and Fruits" },
+  { slug: "nuts-seeds", name: "Nuts and Seeds" },
+  { slug: "oils-fat", name: "Oils and Fat" },
+  { slug: "poultry", name: "Poultry" },
+  { slug: "spices", name: "Spices" },
+  { slug: "spread-toppings", name: "Spread and Toppings" },
 ];
 
-export const products: Product[] = [];
+export const products: Product[] = [
+  {
+    slug: "butter",
+    image: "/products/butter.jpg",
+    name: "Butter",
+    category: "dairy",
+    description: "Creamy butter for cooking, baking and table service.",
+  },
+  {
+    slug: "cooking-cream",
+    image: "/products/cooking-cream.jpg",
+    name: "Cooking Cream",
+    category: "dairy",
+    description:
+      "Heat-stable cream for sauces, soups and savoury dishes that will not split.",
+  },
+  {
+    slug: "cream-cheese",
+    image: "/products/cream-cheese.jpg",
+    name: "Cream Cheese",
+    category: "dairy",
+    description:
+      "Smooth, spreadable cream cheese for baking, dips and bakery fillings.",
+  },
+  {
+    slug: "long-life-milk",
+    image: "/products/long-life-milk.jpg",
+    name: "Long Life Milk",
+    category: "dairy",
+    description: "UHT milk that keeps unopened without refrigeration.",
+  },
+  {
+    slug: "whipping-cream",
+    image: "/products/whipping-cream.jpg",
+    name: "Whipping Cream",
+    category: "dairy",
+    description:
+      "High-fat cream that whips to stable peaks for desserts, toppings and pastry.",
+  },
+
+  {
+    slug: "almond",
+    image: "/products/almonds.jpg",
+    name: "Almonds",
+    category: "nuts-seeds",
+    description: "Whole almonds for snacking, baking and cooking.",
+  },
+  {
+    slug: "cashew",
+    image: "/products/cashews.jpg",
+    name: "Cashews",
+    category: "nuts-seeds",
+    description: "Whole cashews for snacking, baking and cooking.",
+  },
+  {
+    slug: "sunflower-seeds",
+    image: "/products/sunflower-seeds.jpg",
+    name: "Sunflower Seeds",
+    category: "nuts-seeds",
+    description: "Roasted sunflower seeds for snacking and baking.",
+  },
+  {
+    slug: "pecans",
+    image: "/products/pecan.jpg",
+    name: "Pecans",
+    category: "nuts-seeds",
+    description: "Whole pecans for snacking, baking and cooking.",
+  },
+  {
+    slug: "pumpkin-seeds",
+    image: "/products/pumpkin-seeds.jpg",
+    name: "Pumpkin Seeds",
+    category: "nuts-seeds",
+    description: "Roasted pumpkin seeds for snacking and baking.",
+  },
+  {
+    slug: "walnuts",
+    image: "/products/walnuts.jpg",
+    name: "Walnuts",
+    category: "nuts-seeds",
+    description: "Whole walnuts for snacking, baking and cooking.",
+  },
+];
 
 // shortcut: in-memory substring match (every word must appear), no typo tolerance.
 // Fine up to a few thousand products; swap in Fuse.js for fuzzy matching, or a search service beyond that.
@@ -33,10 +113,13 @@ export function searchProducts(query: string, category?: string): Product[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   return products.filter((p) => {
     if (category && p.category !== category) return false;
-    const text = `${p.name} ${getCategory(p.category)?.name} ${p.origin} ${p.description}`.toLowerCase();
+    const text =
+      `${p.name} ${getCategory(p.category)?.name} ${p.description}`.toLowerCase();
     return words.every((w) => text.includes(w));
   });
 }
 
-export const getCategory =(slug: string) => categories.find((c) => c.slug === slug);
-export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+export const getCategory = (slug: string) =>
+  categories.find((c) => c.slug === slug);
+export const getProduct = (slug: string) =>
+  products.find((p) => p.slug === slug);

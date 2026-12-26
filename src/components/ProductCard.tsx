@@ -10,9 +10,7 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
         <ProductImage product={product} />
         <div className="p-5">
           <h3 className="text-lg font-extrabold leading-snug">{product.name}</h3>
-          <p className="mt-1.5 text-sm text-muted">{getCategory(product.category)?.name}</p>
-          <p className="mt-0.5 text-sm text-muted">{product.packSize}</p>
-        </div>
+          <p className="mt-1.5 text-sm text-muted">{getCategory(product.category)?.name}</p>        </div>
       </div>
     </Link>
   );

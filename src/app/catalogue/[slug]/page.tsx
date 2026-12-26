@@ -64,20 +64,10 @@ async function ProductDetails({ params }: { params: PageProps<"/catalogue/[slug]
         <div className="hero-in">
           <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-5xl">{product.name}</h1>
           <p className="mt-4 max-w-[52ch] text-lg text-muted">{product.description}</p>
-          <dl className="mt-8 divide-y divide-maroon/15 border-y border-maroon/15">
-            <div className="flex justify-between gap-4 py-4">
-              <dt className="font-semibold">Origin</dt>
-              <dd className="text-end">{product.origin}</dd>
-            </div>
-            <div className="flex justify-between gap-4 py-4">
-              <dt className="font-semibold">Pack size</dt>
-              <dd className="text-end">{product.packSize}</dd>
-            </div>
-          </dl>
           {/* shortcut: message has no page link (no site URL configured yet); add one once the domain is known. */}
           <a
             href={whatsappUrl(
-              `Hello ${company.shortName}, I'd like to enquire about:\n${product.name} (${category?.name})\nPack size: ${product.packSize}\nOrigin: ${product.origin}`,
+              `Hello ${company.shortName}, I'd like to enquire about:\n${product.name} (${category?.name})`,
             )}
             target="_blank"
             rel="noopener noreferrer"
