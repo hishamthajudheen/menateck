@@ -227,6 +227,28 @@ export const products: Product[] = [
     category: "oils-fat",
     description: "Light and versatile corn oil for cooking and frying.",
   },
+
+  {
+    slug: "eggs",
+    image: "/products/eggs.jpg",
+    name: "Eggs",
+    category: "poultry",
+    description: "Fresh chicken eggs for cooking and baking.",
+  },
+  {
+    slug: "chicken-breast",
+    image: "/products/chicken-breast.jpg",
+    name: "Chicken Breast",
+    category: "poultry",
+    description: "Tender and lean chicken breast for healthy cooking.",
+  },
+  {
+    slug: "whole-chicken",
+    image: "/products/whole-chicken.jpg",
+    name: "Whole Chicken",
+    category: "poultry",
+    description: "Fresh whole chicken for roasting and other preparations.",
+  },
 ];
 
 // shortcut: in-memory substring match (every word must appear), no typo tolerance.
