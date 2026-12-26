@@ -191,6 +191,42 @@ export const products: Product[] = [
     category: "cookies-chocolate",
     description: "Delicious ladyfinger biscuits for snacking and baking.",
   },
+
+  {
+    slug: "sunflower-oil",
+    image: "/products/sunflower-oil.jpg",
+    name: "Sunflower Oil",
+    category: "oils-fat",
+    description: "High-quality sunflower oil for cooking and frying.",
+  },
+  {
+    slug: "soybean-oil",
+    image: "/products/soybean-oil.jpg",
+    name: "Soybean Oil",
+    category: "oils-fat",
+    description: "Versatile soybean oil for cooking and frying.",
+  },
+  {
+    slug: "olive-oil",
+    image: "/products/olive-oil.jpg",
+    name: "Olive Oil",
+    category: "oils-fat",
+    description: "Premium olive oil for cooking and salad dressings.",
+  },
+  {
+    slug: "ghee",
+    image: "/products/ghee.jpg",
+    name: "Ghee",
+    category: "oils-fat",
+    description: "Traditional clarified butter(ghee) for cooking and baking.",
+  },
+  {
+    slug: "corn-oil",
+    image: "/products/corn-oil.jpg",
+    name: "Corn Oil",
+    category: "oils-fat",
+    description: "Light and versatile corn oil for cooking and frying.",
+  },
 ];
 
 // shortcut: in-memory substring match (every word must appear), no typo tolerance.
