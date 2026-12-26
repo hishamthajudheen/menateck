@@ -105,6 +105,28 @@ export const products: Product[] = [
     category: "nuts-seeds",
     description: "Whole walnuts for snacking, baking and cooking.",
   },
+
+  {
+    slug: "black-pepper",
+    image: "/products/blackpepper.jpg",
+    name: "Black Pepper",
+    category: "spices",
+    description: "Whole black pepper for seasoning and cooking.",
+  },
+  {
+    slug: "coriander",
+    image: "/products/coriander.jpg",
+    name: "Coriander",
+    category: "spices",
+    description: "Fresh coriander for seasoning and cooking.",
+  },
+  {
+    slug: "cumin",
+    image: "/products/cumin.jpg",
+    name: "Cumin",
+    category: "spices",
+    description: "Whole cumin seeds for seasoning and cooking.",
+  },
 ];
 
 // shortcut: in-memory substring match (every word must appear), no typo tolerance.
