@@ -344,6 +344,21 @@ export const products: Product[] = [
     category: "coating-ingredients",
     description: "Delicious pasta for a variety of dishes.",
   },
+
+  {
+    slug: "water",
+    image: "/products/water.jpg",
+    name: "Water",
+    category: "beverages",
+    description: "Refreshing bottled water.",
+  },
+  {
+    slug: "soft-drinks",
+    image: "/products/soft-drinks.jpg",
+    name: "Soft Drinks",
+    category: "beverages",
+    description: "A variety of refreshing soft drinks.",
+  },
 ];
 
 // shortcut: in-memory substring match (every word must appear), no typo tolerance.
