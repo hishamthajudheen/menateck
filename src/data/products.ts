@@ -178,11 +178,18 @@ export const products: Product[] = [
     description: "Delicious white chocolate coins for snacking and cooking.",
   },
   {
-    slug: "oreo-biscuits",
-    image: "/products/oreo-biscuits.jpg",
-    name: "Oreo Biscuits",
+    slug: "cream-biscuits",
+    image: "/products/cream-biscuits.jpg",
+    name: "Cream Biscuits",
     category: "cookies-chocolate",
-    description: "Classic Oreo biscuits for snacking and baking.",
+    description: "Classic creamy biscuits for snacking and baking.",
+  },
+  {
+    slug: "digestive-biscuits",
+    image: "/products/digestive-biscuits.jpg",
+    name: "Digestive Biscuits",
+    category: "cookies-chocolate",
+    description: "Classic digestive biscuits for snacking and baking.",
   },
   {
     slug: "ladyfinger-biscuits",
