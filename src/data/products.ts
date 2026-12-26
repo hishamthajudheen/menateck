@@ -256,6 +256,57 @@ export const products: Product[] = [
     category: "poultry",
     description: "Fresh whole chicken for roasting and other preparations.",
   },
+
+  {
+    slug: "honey",
+    image: "/products/honey.jpg",
+    name: "Honey",
+    category: "spread-toppings",
+    description: "Pure and natural honey for sweetening and cooking.",
+  },
+  {
+    slug: "tahina",
+    image: "/products/tahina.jpg",
+    name: "Tahina",
+    category: "spread-toppings",
+    description: "Creamy tahina for spreading and cooking.",
+  },
+  {
+    slug: "nutella",
+    image: "/products/nutella.jpg",
+    name: "Nutella",
+    category: "spread-toppings",
+    description: "Delicious chocolate-hazelnut spread for toast and baking.",
+  },
+
+  {
+    slug: "ketchup",
+    image: "/products/ketchup.jpg",
+    name: "Ketchup",
+    category: "dressing-seasoning",
+    description: "Classic tomato ketchup for sandwiches and fries.",
+  },
+  {
+    slug: "mayonnaise",
+    image: "/products/mayonnaise.jpg",
+    name: "Mayonnaise",
+    category: "dressing-seasoning",
+    description: "Creamy mayonnaise for sandwiches and salads.",
+  },
+  {
+    slug: "yellow-mustard",
+    image: "/products/yellow-mustard.jpg",
+    name: "Yellow Mustard",
+    category: "dressing-seasoning",
+    description: "Classic yellow mustard for dipping and sandwiches.",
+  },
+  {
+    slug: "bbq-sauce",
+    image: "/products/bbq-sauce.jpg",
+    name: "BBQ Sauce",
+    category: "dressing-seasoning",
+    description: "Delicious barbeque sauce for grilling and ribs.",
+  },
 ];
 
 // shortcut: in-memory substring match (every word must appear), no typo tolerance.
