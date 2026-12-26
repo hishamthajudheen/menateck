@@ -127,6 +127,42 @@ export const products: Product[] = [
     category: "spices",
     description: "Whole cumin seeds for seasoning and cooking.",
   },
+
+  {
+    slug: "french-fries",
+    image: "/products/french-fries.jpg",
+    name: "French Fries",
+    category: "frozen-vegetables-fruits",
+    description: "Frozen French fries for cooking and baking.",
+  },
+  {
+    slug: "strawberries",
+    image: "/products/strawberry.jpg",
+    name: "Strawberries",
+    category: "frozen-vegetables-fruits",
+    description: "Frozen strawberries for smoothies and desserts.",
+  },
+  {
+    slug: "raspberries",
+    image: "/products/raspberry.jpg",
+    name: "Raspberries",
+    category: "frozen-vegetables-fruits",
+    description: "Frozen raspberries for smoothies and desserts.",
+  },
+  {
+    slug: "okra",
+    image: "/products/okra.jpg",
+    name: "Okra",
+    category: "frozen-vegetables-fruits",
+    description: "Frozen okra for cooking and baking.",
+  },
+  {
+    slug: "mixed-vegetables",
+    image: "/products/mix-veggies.jpg",
+    name: "Mixed Vegetables",
+    category: "frozen-vegetables-fruits",
+    description: "Frozen mixed vegetables for cooking and baking.",
+  },
 ];
 
 // shortcut: in-memory substring match (every word must appear), no typo tolerance.
