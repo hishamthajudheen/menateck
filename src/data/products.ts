@@ -307,6 +307,43 @@ export const products: Product[] = [
     category: "dressing-seasoning",
     description: "Delicious barbeque sauce for grilling and ribs.",
   },
+
+  {
+    slug: "bread-crumbs",
+    image: "/products/bread-crumbs.jpg",
+    name: "Bread Crumbs",
+    category: "coating-ingredients",
+    description: "Light and crispy bread crumbs for coating and frying.",
+  },
+  {
+    slug: "tempura-flour",
+    image: "/products/tempura-flour.jpg",
+    name: "Tempura Flour",
+    category: "coating-ingredients",
+    description: "Specialty flour for making light and crispy tempura batter.",
+  },
+  {
+    slug: "brown-flour",
+    image: "/products/brown-flour.jpg",
+    name: "Brown Flour",
+    category: "coating-ingredients",
+    description: "Nutritious brown flour for baking and cooking.",
+  },
+  {
+    slug: "all-purpose-flour",
+    image: "/products/all-purpose-flour.jpg",
+    name: "All-Purpose Flour",
+    category: "coating-ingredients",
+    description:
+      "Versatile flour for a wide range of baking and cooking applications.",
+  },
+  {
+    slug: "pasta",
+    image: "/products/pasta.jpg",
+    name: "Pasta",
+    category: "coating-ingredients",
+    description: "Delicious pasta for a variety of dishes.",
+  },
 ];
 
 // shortcut: in-memory substring match (every word must appear), no typo tolerance.
