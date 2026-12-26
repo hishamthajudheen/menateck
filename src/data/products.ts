@@ -1,4 +1,3 @@
-// Sample catalogue data. Replace with the real product list.
 export type Category = { slug: string; name: string };
 
 export type Product = {
@@ -162,6 +161,35 @@ export const products: Product[] = [
     name: "Mixed Vegetables",
     category: "frozen-vegetables-fruits",
     description: "Frozen mixed vegetables for cooking and baking.",
+  },
+
+  {
+    slug: "dark-chocolate-coins",
+    image: "/products/dark-chocolate-coins.jpg",
+    name: "Dark Chocolate Coins",
+    category: "cookies-chocolate",
+    description: "Delicious dark chocolate coins for snacking and cooking.",
+  },
+  {
+    slug: "white-chocolate-coins",
+    image: "/products/white-chocolate-coins.jpg",
+    name: "White Chocolate Coins",
+    category: "cookies-chocolate",
+    description: "Delicious white chocolate coins for snacking and cooking.",
+  },
+  {
+    slug: "oreo-biscuits",
+    image: "/products/oreo-biscuits.jpg",
+    name: "Oreo Biscuits",
+    category: "cookies-chocolate",
+    description: "Classic Oreo biscuits for snacking and baking.",
+  },
+  {
+    slug: "ladyfinger-biscuits",
+    image: "/products/ladyfinger-biscuits.jpg",
+    name: "Ladyfinger Biscuits",
+    category: "cookies-chocolate",
+    description: "Delicious ladyfinger biscuits for snacking and baking.",
   },
 ];
 
