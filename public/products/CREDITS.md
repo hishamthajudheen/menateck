@@ -1,7 +1,7 @@
 # Product photos
 
-Generic stand-in photos, no brands or logos visible. All are CC0 or public domain (no attribution required).
-Cropped to 4:3 and resized to 800x600. Replace each with a real product photo saved as `<slug>.jpg` and nothing else needs to change.
+Final product photos. The table below records the source of only the first five; sources for the other 41 are not recorded here.
+Cropped to 4:3 and resized to 800x600. To swap one, save the new photo over `<slug>.jpg` and nothing else needs to change.
 
 | File | Source (Wikimedia Commons) | Licence |
 |---|---|---|

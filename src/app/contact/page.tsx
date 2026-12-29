@@ -8,7 +8,7 @@ type Row = { label: string; values: { text: string; href?: string }[] };
 
 const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
-const phones = (list: string[]) => list.map((text) => ({ text, href: telHref(text) })); // href is undefined (plain text) for numbers that are not valid Saudi mobiles
+const phones = (list: string[]) => list.map((text) => ({ text, href: telHref(text) }));
 
 // Company details: who we are, where, and the general numbers. Sales department: how to enquire.
 const companyRows: Row[] = [

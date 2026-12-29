@@ -30,29 +30,29 @@ src/
     globals.css         colour tokens and all animation keyframes
     icon.svg, favicon.ico, apple-icon.png    favicon, from the logo mark
   components/           shared pieces: Header, Nav, Footer, PageHeader, ProductCard,
-                        ProductImage, SearchBar, Marquee, skeletons
+                        ProductImage, SearchBar, ResultsBoundary, Marquee, skeletons
   data/
     company.ts          name, phone, address, map pin, founding year, nav links, About copy
-    products.ts         categories, the product list, and the search function
+    products.ts         11 categories, 46 products, and the search function
 public/
   brand/                spoon-and-sun logo mark (light and dark versions)
-  products/             product photos, named <slug>.jpg (see CREDITS.md there)
+  products/             product photos, named <slug>.jpg (final images; see CREDITS.md there)
 ```
 
 ## Common changes
 
-**Add or edit a product.** Add an entry to `products` in `src/data/products.ts` with `slug`, `name`, `category`, `description`, `origin` and `packSize`, and save its photo as `public/products/<slug>.jpg` (4:3, about 800x600), then set `image: "/products/<slug>.jpg"`. Categories are in the same file. Search, filters, product pages and autocomplete all pick it up automatically. A product without `image` shows the logo mark instead.
+**Add or edit a product.** Add an entry to `products` in `src/data/products.ts` with `slug`, `name`, `category` (a category slug) and `description`, and save its photo as `public/products/<slug>.jpg` (4:3, about 800x600), then set `image: "/products/<slug>.jpg"`. Categories are in the same file. Search, filters, product pages and autocomplete all pick it up automatically. A product without `image` shows the logo mark instead.
 
 **Company details.** Edit `src/data/company.ts`: `company` (name, address, `foundedYear` from which the "past N years" wording is worked out when the site is built, the main phone which is also the WhatsApp number, and the sales email), plus `salesPhones`, `purchasingPhone` (shown inside Sales) and `companyPhones` for the two sections of the Contact page, and the About page copy. Local Saudi numbers written as `05x...` are dialled as `+966 5x...` automatically.
 
-**WhatsApp enquiries.** The product page's button opens `wa.me/<phone>` with the product name, category, pack size and origin prefilled. The message has no link back to the product yet; add one once the site's domain is known.
+**WhatsApp enquiries.** The product page's button opens `wa.me/<phone>` with the product name and category prefilled. The message has no link back to the product yet; add one once the site's domain is known.
 
-**Sample content to replace.** The 9 products, their descriptions, origins and pack sizes, the product photos (free CC0 stand-ins, several only the nearest match), the email address, and the draft "How it works" steps on the About page.
+**Content to confirm with the client.** The 46 products and their descriptions (generic; there is no origin, pack size or price), the email address, and the draft "How it works" steps on the About page. The About copy mentions "dates", which is not a category.
 
 ## Notes for developers
 
-- The project uses Cache Components. Anything reading `params` or `searchParams` must sit inside `<Suspense>` (see `src/app/catalogue/`).
-- Search runs in memory on the server and the suggestion list is sent once with the page. This is comfortable up to a few thousand products; it matches substrings with no typo tolerance. For fuzzy matching, add Fuse.js behind `searchProducts()`.
+- Cache Components is off (`cacheComponents: false` in `next.config.ts`, turned off in commit `9ec354b`). Pages that read `params` or `searchParams` still wrap that read in `<Suspense>` with a skeleton fallback (see `src/app/catalogue/`); keep that pattern.
+- Search runs in memory on the server, matching every word against name, category and description, and the autocomplete name list is sent once with the page. This is comfortable up to a few thousand products; it matches substrings with no typo tolerance. For fuzzy matching, add Fuse.js behind `searchProducts()`.
 - Every animation has a `prefers-reduced-motion` path, and content is visible without JavaScript or scroll-driven animation support.
-- `/catalogue/<unknown slug>` shows the not-found page but returns HTTP 200 rather than 404. Next.js does not allow `dynamicParams = false` together with Cache Components, so this is a known limit.
+- `/catalogue/<unknown slug>` calls `notFound()` inside `<Suspense>`. This was written when Cache Components was on and the status was HTTP 200; it has not been re-checked since the flag was turned off.
 - The logo file in the project root (`Menatek_Logo copy.pdf`) has the old "MENATAK" spelling. The site uses only its spoon-and-sun mark, and sets the name in live text.

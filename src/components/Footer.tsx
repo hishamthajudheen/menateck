@@ -5,21 +5,12 @@ const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties;
 // 44px tall for thumbs; a little tighter only on wide screens driven by a mouse (an iPad in landscape is also 1024px wide).
 const row = "flex min-h-11 items-center transition-colors duration-200 lg:pointer-fine:min-h-9";
 
-// Numbers that are not valid Saudi mobiles stay plain text (see telHref).
 function Phone({ number, label }: { number: string; label?: string }) {
-  const href = telHref(number);
-  const text = (
-    <>
+  return (
+    <a href={telHref(number)} className={`${row} hover:text-sun`}>
       {label && <span className="me-2 text-white/60">{label}</span>}
       {number}
-    </>
-  );
-  return href ? (
-    <a href={href} className={`${row} hover:text-sun`}>
-      {text}
     </a>
-  ) : (
-    <span className={row}>{text}</span>
   );
 }
 

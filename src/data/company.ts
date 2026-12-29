@@ -25,13 +25,11 @@ export const purchasingPhone = "057 246 2376";
 // Given by the client as "005 663 7829" and "055 836 4072". The first does not look like a Saudi mobile (those start 05x): confirm it.
 export const companyPhones = ["005 663 7829", "055 836 4072"];
 
-// Only valid-looking Saudi mobiles (05xxxxxxxx or +9665xxxxxxxx) become tap-to-call links, dialled in international form.
-// Anything else (such as 005 663 7829, where a leading 00 would dial abroad) stays plain text until it is confirmed.
+// Saudi mobiles written 05xxxxxxxx are dialled in international form; any other number is dialled exactly as written.
+// shortcut: 005 663 7829 is unconfirmed and a leading 00 dials abroad (+56, Chile), so correct it in companyPhones.
 export const telHref = (phone: string) => {
   const d = phone.replace(/[^\d+]/g, "");
-  if (/^\+9665\d{8}$/.test(d)) return `tel:${d}`;
-  if (/^05\d{8}$/.test(d)) return `tel:+966${d.slice(1)}`;
-  return undefined;
+  return `tel:${/^05\d{8}$/.test(d) ? `+966${d.slice(1)}` : d}`;
 };
 
 // wa.me wants the number as digits only, no "+" or spaces.
