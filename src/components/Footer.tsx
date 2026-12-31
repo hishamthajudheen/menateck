@@ -32,8 +32,8 @@ export default function Footer() {
               {l.label}
             </Link>
           ))}
-          {/* Plain <a>, not <Link>: this is a file download, not a page, and /download sends it as an attachment (see next.config.ts). */}
-          <a href="/download" download="Menateck-Product-List.pdf" className={`${row} underline-offset-4 hover:text-sun hover:underline`}>
+          {/* Plain <a>, not <Link>: this is a file, not a page (see the /download rewrite in next.config.ts). */}
+          <a href="/download" className={`${row} underline-offset-4 hover:text-sun hover:underline`}>
             Download product list<span className="sr-only"> (PDF)</span>
           </a>
         </nav>

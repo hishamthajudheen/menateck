@@ -52,7 +52,7 @@ next.config.ts          also holds the /download rewrite and header
 
 **Content to confirm with the client.** The 46 products and their descriptions (generic; there is no origin, pack size or price), the email address, the company number `005 663 7829`, the draft "How it works" steps on the About page, and the corrected logo. The About copy mentions "dates", which is not a category. The catalogue still shows the disclaimer "All product images are for representation only" even though the photos are final; remove it from `src/app/catalogue/page.tsx` if the client wants that.
 
-**Downloadable product list.** `/download` saves `public/downloads/product_list.pdf` as `Menateck-Product-List.pdf` (a rewrite plus a `Content-Disposition: attachment` header in `next.config.ts`; the address does not change). To publish a new list, make the PDF with the tool below and replace that file. The footer's "Download product list" link points to it (`src/components/Footer.tsx`).
+**Downloadable product list.** `/download` serves `public/downloads/product_list.pdf` (a rewrite in `next.config.ts`; the address does not change). It is not forced to download: the browser shows the PDF and the visitor saves it from there. To publish a new list, make the PDF with the tool below and replace that file. The footer's "Download product list" link points to it (`src/components/Footer.tsx`).
 
 **Product list maker.** `product-list/index.html` is a standalone page, separate from the Next.js site (not routed, not built or deployed with it). Open the file directly in Chrome or Edge, build the list, then Print / Save as PDF and save the result over `public/downloads/product_list.pdf`.
 
