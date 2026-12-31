@@ -6,6 +6,19 @@ const nextConfig: NextConfig = {
 
   cacheComponents: false,
 
+  // /download saves public/downloads/product_list.pdf instead of showing it in the tab.
+  async rewrites() {
+    return [{ source: "/download", destination: "/downloads/product_list.pdf" }];
+  },
+  async headers() {
+    return [
+      {
+        source: "/download",
+        headers: [{ key: "Content-Disposition", value: 'attachment; filename="Menateck-Product-List.pdf"' }],
+      },
+    ];
+  },
+
   // Remove partialPrefetching because it requires cacheComponents.
 
   turbopack: {
