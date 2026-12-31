@@ -10,7 +10,7 @@ export const company = {
     "Kingdom of Saudi Arabia",
   ],
   plusCode: "HRH8+RF8",
-  foundedYear: 2020,
+  foundedYear: 2022,
   phone: "+966 53 479 6120", // enquiries; also the WhatsApp number
   email: "salesfs@menateck.com",
 };
@@ -20,7 +20,7 @@ export const yearsOfService = new Date().getFullYear() - company.foundedYear;
 
 // Phone numbers shown on the Contact page. Sales numbers are for enquiries (the first is also the WhatsApp number above).
 export const salesPhones = [company.phone, "+966 57 012 5172"];
-// Purchasing line, shown inside the Sales section under its own label.
+// Purchasing line: its own section on the Contact page (the footer still lists it under Sales).
 export const purchasingPhone = "057 246 2376";
 // Given by the client as "005 663 7829" and "055 836 4072". The first does not look like a Saudi mobile (those start 05x): confirm it.
 export const companyPhones = ["005 663 7829", "055 836 4072"];

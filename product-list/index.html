@@ -119,6 +119,11 @@
       .btn:hover {
         filter: brightness(0.95);
       }
+      .btn:disabled {
+        opacity: 0.35;
+        cursor: default;
+        filter: none;
+      }
       .status {
         font-size: 0.875rem;
         color: var(--muted);
@@ -544,7 +549,9 @@
     </div>
     <p class="hint np">
       Each product page holds 4 rows of 3 products (12). A category always
-      starts on a new row, and pages are added as you go. Click any text to edit
+      starts on a new row, and pages are added as you go. Use the arrows beside a
+      category name to reorder categories; products inside each category stay
+      A-Z. Click any text to edit
       it, or a photo box to choose an image: a blank name, pack size and item
       code are filled in from the file name (for example "000777 Tomato Paste -
       Rana - 6x4.45Kg.jpg": code, name, then pack size). In the print dialog,
@@ -591,7 +598,7 @@
           "Ad Dar Al Baida, Riyadh",
           "Kingdom of Saudi Arabia",
         ],
-        founded: 2020,
+        founded: 2022,
         sales: ["+966 53 479 6120", "+966 57 012 5172"],
         purchasing: "057 246 2376",
         email: "salesfs@menateck.com",
@@ -666,7 +673,8 @@
       }
       let state = { title: "Product List", extras: true, categories: [] };
 
-      // Categories, and the products inside each, are kept in A-Z order (case-blind, numbers in natural order, blank names last).
+      // Products inside each category are kept A-Z (case-blind, numbers in natural order, blank names last).
+      // Categories keep the order you give them with the arrows; a new category goes at the end.
       const az = (a, b) =>
         !a.name.trim() - !b.name.trim() ||
         a.name.localeCompare(b.name, undefined, {
@@ -680,7 +688,6 @@
       function sortAll() {
         // returns true if anything moved
         const before = order();
-        state.categories.sort(az);
         state.categories.forEach((c) => c.products.sort(az));
         return before !== order();
       }
@@ -778,12 +785,22 @@
         return pages;
       }
 
+      // Arrows swap a category with its neighbour among the categories shown the same way (with products, or still empty), so the move is always visible.
+      const siblings = (c) =>
+        state.categories.filter((x) => !!x.products.length === !!c.products.length);
+      const mv = (c) => {
+        const g = siblings(c),
+          i = g.indexOf(c),
+          n = esc(c.name) || "category";
+        return `<button class="btn" data-act="up" title="Move up" aria-label="Move ${n} up"${i ? "" : " disabled"}>↑</button><button class="btn" data-act="down" title="Move down" aria-label="Move ${n} down"${i < g.length - 1 ? "" : " disabled"}>↓</button>`;
+      };
+
       const head = (c, cont) =>
         cont
           ? `<div class="cat-head" data-c="${c.id}"><h2>${esc(c.name)} <small>(cont.)</small></h2></div>`
           : `<div class="cat-head" data-c="${c.id}">
        <h2 class="ed" contenteditable="plaintext-only" data-f="cname" data-ph="Category name">${esc(c.name)}</h2>
-       <div class="acts np"><button class="btn" data-act="addprod">+ Add product</button><button class="btn" data-act="delcat">Remove category</button></div>
+       <div class="acts np">${mv(c)}<button class="btn" data-act="addprod">+ Add product</button><button class="btn" data-act="delcat">Remove category</button></div>
      </div>`;
 
       const card = (p, c) => `
@@ -893,7 +910,14 @@
         const { c, p } = find(b);
         if (b.dataset.act === "addprod")
           c.products.push({ id: uid(), name: "", pack: "", code: "", img: "" });
-        else if (b.dataset.act === "delprod")
+        else if (b.dataset.act === "up" || b.dataset.act === "down") {
+          const g = siblings(c),
+            other = g[g.indexOf(c) + (b.dataset.act === "up" ? -1 : 1)];
+          if (!other) return;
+          const a = state.categories.indexOf(c),
+            z = state.categories.indexOf(other);
+          [state.categories[a], state.categories[z]] = [other, c];
+        } else if (b.dataset.act === "delprod")
           c.products = c.products.filter((x) => x !== p);
         else if (b.dataset.act === "delcat") {
           if (
