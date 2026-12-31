@@ -32,6 +32,10 @@ export default function Footer() {
               {l.label}
             </Link>
           ))}
+          {/* Plain <a>, not <Link>: this is a file download, not a page, and /download sends it as an attachment (see next.config.ts). */}
+          <a href="/download" download="Menateck-Product-List.pdf" className={`${row} underline-offset-4 hover:text-sun hover:underline`}>
+            Download product list<span className="sr-only"> (PDF)</span>
+          </a>
         </nav>
 
         {/* Two groups side by side from 640px (a row of their own on tablets); on desktop they join the main grid as columns. */}

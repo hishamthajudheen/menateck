@@ -49,7 +49,7 @@ export const navLinks = [
 ];
 
 export const aboutText = [
-  `For the past ${yearsOfService} years, Menateck Trading Company has provided quality service to premium hotels, restaurants, caterers and retailers across Riyadh and the wider Kingdom, sourcing and distributing foodstuff they can count on.`,
+  `For the past ${yearsOfService} years, Menateck Trading Company has provided quality service to premium hotels, restaurants, caterers and retailers across Riyadh, Dammam, Al Qassim and the wider Kingdom, sourcing and distributing foodstuff they can count on.`,
   "From staples and spices to oils, beverages and dates, we supply it all from a single account, keep stock dependable and deliver on schedule, so our customers can focus on what they do best.",
 ];
 
